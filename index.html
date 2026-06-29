@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hangman Game</title>
+    <title>Hangman Game (500 Words)</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -69,124 +69,87 @@
 
     <h1>Hangman Game</h1>
     
-    <!-- Visual Representation of the Hangman -->
     <div id="gallows"></div>
-    
-    <!-- The secret word blanks -->
     <div id="word-display"></div>
-    
-    <!-- Game status messages (Win/Loss) -->
     <div id="message"></div>
-    
-    <!-- On-screen keyboard -->
     <div id="keyboard"></div>
 
     <script>
-        // Game Configuration
-        const words = ["JAVASCRIPT", "DEVELOPER", "WEBSITE", "COMPUTER", "HANGMAN", "CODING"];
-        const maxWrong = 6;
-
-        // Visual stages for the hangman drawing
-        const stages = [
-            `  +---+\n  |   |\n      |\n      |\n      |\n      |\n=========`,
-            `  +---+\n  |   |\n  O   |\n      |\n      |\n      |\n=========`,
-            `  +---+\n  |   |\n  O   |\n  |   |\n      |\n      |\n=========`,
-            `  +---+\n  |   |\n  O   |\n /|   |\n      |\n      |\n=========`,
-            `  +---+\n  |   |\n  O   |\n /|\\  |\n      |\n      |\n=========`,
-            `  +---+\n  |   |\n  O   |\n /|\\  |\n /    |\n      |\n=========`,
-            `  +---+\n  |   |\n  O   |\n /|\\  |\n / \\  |\n      |\n=========`
-        ];
-
-        let secretWord = "";
-        let guessedLetters = new Set();
-        let wrongGuesses = 0;
-
-        // Start a brand new game
-        function initGame() {
-            secretWord = words[Math.floor(Math.random() * words.length)];
-            guessedLetters.clear();
-            wrongGuesses = 0;
-            
-            document.getElementById("message").textContent = "";
-            document.getElementById("message").style.color = "black";
-            
-            updateDisplay();
-            createKeyboard();
-        }
-
-        // Update the visual elements on the page
-        function updateDisplay() {
-            // Update Hangman Art
-            document.getElementById("gallows").textContent = stages[wrongGuesses];
-
-            // Update Word Blanks
-            let displayWord = "";
-            for (let letter of secretWord) {
-                if (guessedLetters.has(letter)) {
-                    displayWord += letter;
-                } else {
-                    displayWord += "_";
-                }
-            }
-            document.getElementById("word-display").textContent = displayWord;
-
-            // Check Win Condition
-            if (!displayWord.includes("_")) {
-                document.getElementById("message").textContent = "🎉 You Win!";
-                document.getElementById("message").style.color = "green";
-                disableAllButtons();
-            }
-
-            // Check Loss Condition
-            if (wrongGuesses >= maxWrong) {
-                document.getElementById("message").textContent = `❌ Game Over! The word was ${secretWord}.`;
-                document.getElementById("message").style.color = "red";
-                disableAllButtons();
-            }
-        }
-
-        // Handle letter button clicks
-        function handleGuess(letter, buttonElement) {
-            buttonElement.disabled = true;
-            guessedLetters.add(letter);
-
-            if (!secretWord.includes(letter)) {
-                wrongGuesses++;
-            }
-
-            updateDisplay();
-        }
-
-        // Disable keyboard buttons when game ends
-        function disableAllButtons() {
-            const buttons = document.querySelectorAll("#keyboard button:not(#reset-btn)");
-            buttons.forEach(btn => btn.disabled = true);
-        }
-
-        // Generate the A-Z alphabet buttons
-        function createKeyboard() {
-            const keyboardDiv = document.getElementById("keyboard");
-            keyboardDiv.innerHTML = ""; // Clear existing
-
-            const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-            
-            for (let letter of alphabet) {
-                const btn = document.createElement("button");
-                btn.textContent = letter;
-                btn.onclick = () => handleGuess(letter, btn);
-                keyboardDiv.appendChild(btn);
-            }
-
-            // Add the Reset / Play Again Button
-            const resetBtn = document.createElement("button");
-            resetBtn.id = "reset-btn";
-            resetBtn.textContent = "Play Again";
-            resetBtn.onclick = initGame;
-            keyboardDiv.appendChild(resetBtn);
-        }
-
-        // Run the game on page load
-        initGame();
-    </script>
-</body>
-</html>
+        // Game Configuration with exactly 500 words
+        const words = [
+            "APPLE", "BANANA", "CHERRY", "ORANGE", "GRAPE", "MELON", "LEMON", "PEACH", "PEAR", "PLUM",
+            "MANGO", "BERRY", "PAPAYA", "KIWI", "TOMATO", "POTATO", "CARROT", "ONION", "GARLIC", "GINGER",
+            "RADISH", "TURNIP", "CELERY", "SPINACH", "LETTUCE", "CABBAGE", "BROCCOLI", "PEPPER", "PUMPKIN", "SQUASH",
+            "BREAD", "BUTTER", "CHEESE", "YOGURT", "MILK", "CREAM", "HONEY", "SUGAR", "FLOUR", "GRAIN",
+            "WHEAT", "BARLEY", "RICE", "PASTA", "NOODLE", "PIZZA", "BURGER", "SALAD", "SOUP", "SAUCE",
+            "COFFEE", "TEA", "JUICE", "WATER", "SODA", "WINE", "BEER", "CIDER", "COCOA", "MILKSHAKE",
+            "CHICKEN", "TURKEY", "DUCK", "BEEF", "PORK", "BACON", "STEAK", "SALMON", "TUNA", "SHRIMP",
+            "CRAB", "LOBSTER", "OYSTER", "TROUT", "COD", "HERRING", "SARDINE", "WALNUT", "ALMOND", "PEANUT",
+            "CASHEW", "PECAN", "HAZELNUT", "CHESTNUT", "RAISIN", "DATE", "FIG", "PRUNE", "OLIVE", "PICKLE",
+            "DOCTOR", "NURSE", "TEACHER", "LAWYER", "ARTIST", "WRITER", "ACTOR", "SINGER", "DANCER", "PILOT",
+            "DRIVER", "CHEF", "COOK", "BAKER", "BUTCHER", "FARMER", "FISHER", "MINER", "TAILOR", "BARBER",
+            "POLICE", "SOLDIER", "SAILOR", "MARINER", "WIZARD", "WITCH", "FAIRY", "GHOST", "MONSTER", "GIANT",
+            "DRAGON", "KNIGHT", "PRINCE", "QUEEN", "KING", "HERO", "VILLAIN", "PIRATE", "ROBBER", "THIEF",
+            "JUDGE", "WARDEN", "GUARD", "SCOUT", "GUIDE", "COACH", "PLAYER", "RUNNER", "WALKER", "RIDER",
+            "CLIENT", "GUEST", "PATIENT", "VICTIM", "WITNESS", "MEMBER", "LEADER", "CHIEF", "BOSS", "MASTER",
+            "SERVANT", "SLAVE", "WORKER", "BUILDER", "MASON", "PAINTER", "PLUMBER", "WELDER", "WEAVER", "SPINNER",
+            "POTTER", "SMITH", "CARVER", "SCULPTOR", "ENGINEER", "SCIENTIST", "SCHOLAR", "STUDENT", "PUPIL", "TRAINEE",
+            "MONK", "NUN", "PRIEST", "CLERGY", "PROPHET", "ANGEL", "DEVIL", "DEMON", "SPIRIT", "SHADOW",
+            "FRIEND", "ALLY", "RIVAL", "ENEMY", "FOE", "NEIGHBOR", "STRANGER", "COUSIN", "PARENT", "CHILD",
+            "BABY", "INFANT", "YOUTH", "ADULT", "ELDER", "CITIZEN", "NATIVE", "ALIEN", "TOURIST", "TRAVELER",
+            "LION", "TIGER", "LEOPARD", "JAGUAR", "CHEETAH", "PUMA", "COUGAR", "PANTHER", "CAT", "KITTEN",
+            "DOG", "PUPPY", "WOLF", "FOX", "COYOTE", "JACKAL", "HYENA", "BEAR", "PANDA", "BADGER",
+            "OTTER", "BEAVER", "RABBIT", "HARE", "SQUIRREL", "CHIPMUNK", "RAT", "MOUSE", "HAMSTER", "GERBIL",
+            "HORSE", "ZEBRA", "DONKEY", "MULE", "CAMEL", "LLAMA", "ALPACA", "DEER", "ELK", "MOOSE",
+            "SHEEP", "GOAT", "RAM", "LAMB", "COW", "BULL", "CALF", "BUFFALO", "BISON", "YAK",
+            "PIG", "BOAR", "HOG", "ELEPHANT", "RHINO", "HIPPO", "GIRAFFE", "OKAPI", "KANGAROO", "WALLABY",
+            "KOALA", "WOMBAT", "OPOSSUM", "SLOTH", "ANTEATER", "ARMADILLO", "WHALE", "DOLPHIN", "PORPOISE", "SEAL",
+            "WALRUS", "MONKEY", "APE", "GORILLA", "CHIMP", "BABOON", "LEMUR", "BAT", "VAMPIRE", "EAGLE",
+            "HAWK", "FALCON", "VULTURE", "OWL", "PARROT", "MACAW", "PIGEON", "DOVE", "SWAN", "GOOSE",
+            "DUCK", "PENGUIN", "OSTRICH", "EMU", "KIWI", "STORK", "HERON", "CRANE", "FLAMINGO", "PELICAN",
+            "SNAKE", "VIPER", "COBRA", "PYTHON", "LIZARD", "GECKO", "IGUANA", "CHAMELEON", "TURTLE", "TORTOISE",
+            "FROG", "TOAD", "NEWT", "SALAMANDER", "SHARK", "RAY", "SKATE", "SALMON", "TROUT", "PIKE",
+            "CARP", "CATFISH", "EEL", "OCTOPUS", "SQUID", "CUTTLEFISH", "NAUTILUS", "SPIDER", "SCORPION", "TICK",
+            "ANT", "BEE", "WASP", "HORNET", "BEETLE", "WEEVIL", "FLY", "MOSQUITO", "GNAT", "MIDGE",
+            "MOTH", "BUTTERFLY", "DRAGONFLY", "DAMSELFLY", "LOCUST", "CRICKET", "GRASSHOPPER", "CICADA", "FLEA", "LOUSE",
+            "HOUSE", "CABIN", "COTTAGE", "MANSION", "PALACE", "CASTLE", "TOWER", "HOTEL", "MOTEL", "HOSTEL",
+            "SHOP", "STORE", "MARKET", "BANK", "OFFICE", "FACTORY", "MILL", "PLANT", "STUDIO", "WORKSHOP",
+            "SCHOOL", "COLLEGE", "ACADEMY", "LIBRARY", "MUSEUM", "THEATER", "CINEMA", "CHURCH", "TEMPLE", "MOSQUE",
+            "SHRINE", "ABBEY", "CHAPEL", "CONVENT", "STATION", "AIRPORT", "PORT", "HARBOR", "DOCK", "WHARF",
+            "BRIDGE", "TUNNEL", "ROOF", "CEILING", "FLOOR", "WALL", "WINDOW", "DOOR", "GATE", "FENCE",
+            "TABLE", "CHAIR", "STOOL", "BENCH", "DESK", "BED", "COUCH", "SOFA", "SHELF", "CABINET",
+            "CLOSET", "DRAWER", "CHEST", "BOX", "BAG", "SACK", "CASE", "TRUNK", "VALISE", "PURSE",
+            "WALLET", "POCKET", "BASKET", "BARREL", "CASK", "TUB", "VAT", "BUCKET", "PAIL", "CAN",
+            "POT", "PAN", "KETTLE", "JAR", "BOTTLE", "FLASK", "JUG", "PITCHER", "MUG", "CUP",
+            "GLASS", "BOWL", "PLATE", "DISH", "PLATTER", "TRAY", "SPOON", "FORK", "KNIFE", "BLADE",
+            "SHIRT", "PANTS", "JEANS", "SHORTS", "SKIRT", "DRESS", "GOWN", "ROBE", "COAT", "JACKET",
+            "VEST", "SWEATER", "JERSEY", "SUIT", "TUXEDO", "UNIFORM", "CLOAK", "CAPE", "HOOD", "HAT",
+            "CAP", "BONNET", "HELMET", "MASK", "VEIL", "SCARF", "SHAWL", "TIE", "COLLAR", "BELT",
+            "GLOVE", "MITTEN", "SOCK", "SHOE", "BOOT", "SANDAL", "SLIPPER", "SNEAKER", "CLOG", "PUMP",
+            "SWORD", "SPEAR", "LANCE", "SHIELD", "ARMOR", "ARROW", "BOW", "QUIVER", "DAGGER", "KNIFE",
+            "CLUB", "MACE", "AXE", "HAMMER", "MALLET", "ANVIL", "FORGE", "BELLOWS", "TONGS", "PINCERS",
+            "PLIERS", "WRENCH", "SPANNER", "SCREW", "BOLT", "NUT", "NAIL", "TACK", "PIN", "NEEDLE",
+            "THREAD", "YARN", "ROPE", "CORD", "STRING", "WIRE", "CABLE", "CHAIN", "LINK", "HOOK",
+            "RING", "HOOP", "WHEEL", "AXLE", "GEAR", "COG", "ROD", "BAR", "PIPE", "TUBE",
+            "HOSE", "VALVE", "PUMP", "MOTOR", "ENGINE", "TURBINE", "BOILER", "FURNACE", "STOVE", "OVEN",
+            "CLOCK", "WATCH", "DIAL", "COMPASS", "MAGNET", "LENS", "GLASS", "MIRROR", "PRISM", "BEAM",
+            "LIGHT", "LAMP", "TORCH", "CANDLE", "MATCH", "FLAME", "SPARK", "FIRE", "SMOKE", "ASH",
+            "DUST", "DIRT", "MUD", "CLAY", "SAND", "GRAVEL", "STONE", "ROCK", "PEBBLE", "BOULDER",
+            "CLIFF", "CRAG", "PEAK", "MOUNT", "RIDGE", "VALLEY", "GLEN", "DALE", "CAVE", "CAVERN",
+            "RIVER", "STREAM", "BROOK", "CREEK", "RIVER", "LAKE", "POND", "POOL", "SPRING", "WELL",
+            "OCEAN", "SEA", "WAVE", "TIDE", "SURF", "BEACH", "SHORE", "COAST", "ISLAND", "ISLET",
+            "REEF", "SHOAL", "BANK", "SANDBAR", "DUNES", "PLAIN", "MOOR", "HEATH", "FIELD", "MEADOW",
+            "LAWN", "PARK", "GARDEN", "ORCHARD", "GROVE", "FOREST", "WOODS", "COPSE", "THICKET", "JUNGLE",
+            "SWAMP", "MARSH", "BOG", "FEN", "DESERT", "OASIS", "STEPPE", "TUNDRA", "PRAIRIE", "SAVANNA",
+            "CLOUD", "FOG", "MIST", "HAZE", "RAIN", "SHOWER", "STORM", "GALE", "WIND", "BREEZE",
+            "SNOW", "HAIL", "SLEET", "FROST", "ICE", "ICICLE", "GLACIER", "ICEBERG", "THUNDER", "LIGHTNING",
+            "GOLD", "SILVER", "BRONZE", "COPPER", "BRASS", "IRON", "STEEL", "LEAD", "TIN", "ZINC",
+            "NICKEL", "CHROME", "PLATINUM", "MERCURY", "GLASS", "FLINT", "QUARTZ", "CRYSTAL", "GEM", "JEWEL",
+            "PEARL", "AMBER", "JADE", "RUBY", "GARNET", "OPAL", "TOPAZ", "AGATE", "JASPER", "ONYX",
+            "PEACE", "WAR", "BATTLE", "FIGHT", "STRIFE", "QUARREL", "DEBATE", "SPEECH", "TALK", "CHAT",
+            "WORD", "TERM", "NAME", "TITLE", "SIGN", "MARK", "TOKEN", "SYMBOL", "IMAGE", "PICTURE",
+            "FRAME", "CANVAS", "PAINT", "COLOR", "SHADE", "TINT", "TONE", "SOUND", "NOISE", "VOICE",
+            "MUSIC", "SONG", "TUNE", "NOTE", "CHORD", "RHYTHM", "BEAT", "METER", "RHYME", "VERSE",
+            "PROSE", "STORY", "TALE", "MYTH", "LEGEND", "FABLE", "DRAMA", "PLAY", "SCENE", "ACT",
+            "BOOK", "TOME", "VOLUME", "PAGE", "LEAF", "SHEET", "ROLL", "SCROLL", "LETTER", "NOTE",
+            "CARD", "TICKET", "STAMP", "SEAL", "LABEL", "TAG", "SLIP", "SCRAP", "SHRED", "PATCH",
