@@ -1,2 +1,192 @@
-<h1>hello - this is sam's website</h1>
-<button href=google.com>Click this button</button>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hangman Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        #gallows {
+            font-family: monospace;
+            font-size: 1.5rem;
+            white-space: pre;
+            margin: 20px auto;
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            width: 200px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        #word-display {
+            font-size: 2rem;
+            letter-spacing: 10px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        #message {
+            font-size: 1.2rem;
+            font-weight: bold;
+            height: 30px;
+            margin: 15px 0;
+        }
+        #keyboard {
+            max-width: 600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+        button {
+            padding: 12px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        #reset-btn {
+            grid-column: span 7;
+            background-color: #28a745;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Hangman Game</h1>
+    
+    <!-- Visual Representation of the Hangman -->
+    <div id="gallows"></div>
+    
+    <!-- The secret word blanks -->
+    <div id="word-display"></div>
+    
+    <!-- Game status messages (Win/Loss) -->
+    <div id="message"></div>
+    
+    <!-- On-screen keyboard -->
+    <div id="keyboard"></div>
+
+    <script>
+        // Game Configuration
+        const words = ["JAVASCRIPT", "DEVELOPER", "WEBSITE", "COMPUTER", "HANGMAN", "CODING"];
+        const maxWrong = 6;
+
+        // Visual stages for the hangman drawing
+        const stages = [
+            `  +---+\n  |   |\n      |\n      |\n      |\n      |\n=========`,
+            `  +---+\n  |   |\n  O   |\n      |\n      |\n      |\n=========`,
+            `  +---+\n  |   |\n  O   |\n  |   |\n      |\n      |\n=========`,
+            `  +---+\n  |   |\n  O   |\n /|   |\n      |\n      |\n=========`,
+            `  +---+\n  |   |\n  O   |\n /|\\  |\n      |\n      |\n=========`,
+            `  +---+\n  |   |\n  O   |\n /|\\  |\n /    |\n      |\n=========`,
+            `  +---+\n  |   |\n  O   |\n /|\\  |\n / \\  |\n      |\n=========`
+        ];
+
+        let secretWord = "";
+        let guessedLetters = new Set();
+        let wrongGuesses = 0;
+
+        // Start a brand new game
+        function initGame() {
+            secretWord = words[Math.floor(Math.random() * words.length)];
+            guessedLetters.clear();
+            wrongGuesses = 0;
+            
+            document.getElementById("message").textContent = "";
+            document.getElementById("message").style.color = "black";
+            
+            updateDisplay();
+            createKeyboard();
+        }
+
+        // Update the visual elements on the page
+        function updateDisplay() {
+            // Update Hangman Art
+            document.getElementById("gallows").textContent = stages[wrongGuesses];
+
+            // Update Word Blanks
+            let displayWord = "";
+            for (let letter of secretWord) {
+                if (guessedLetters.has(letter)) {
+                    displayWord += letter;
+                } else {
+                    displayWord += "_";
+                }
+            }
+            document.getElementById("word-display").textContent = displayWord;
+
+            // Check Win Condition
+            if (!displayWord.includes("_")) {
+                document.getElementById("message").textContent = "🎉 You Win!";
+                document.getElementById("message").style.color = "green";
+                disableAllButtons();
+            }
+
+            // Check Loss Condition
+            if (wrongGuesses >= maxWrong) {
+                document.getElementById("message").textContent = `❌ Game Over! The word was ${secretWord}.`;
+                document.getElementById("message").style.color = "red";
+                disableAllButtons();
+            }
+        }
+
+        // Handle letter button clicks
+        function handleGuess(letter, buttonElement) {
+            buttonElement.disabled = true;
+            guessedLetters.add(letter);
+
+            if (!secretWord.includes(letter)) {
+                wrongGuesses++;
+            }
+
+            updateDisplay();
+        }
+
+        // Disable keyboard buttons when game ends
+        function disableAllButtons() {
+            const buttons = document.querySelectorAll("#keyboard button:not(#reset-btn)");
+            buttons.forEach(btn => btn.disabled = true);
+        }
+
+        // Generate the A-Z alphabet buttons
+        function createKeyboard() {
+            const keyboardDiv = document.getElementById("keyboard");
+            keyboardDiv.innerHTML = ""; // Clear existing
+
+            const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            
+            for (let letter of alphabet) {
+                const btn = document.createElement("button");
+                btn.textContent = letter;
+                btn.onclick = () => handleGuess(letter, btn);
+                keyboardDiv.appendChild(btn);
+            }
+
+            // Add the Reset / Play Again Button
+            const resetBtn = document.createElement("button");
+            resetBtn.id = "reset-btn";
+            resetBtn.textContent = "Play Again";
+            resetBtn.onclick = initGame;
+            keyboardDiv.appendChild(resetBtn);
+        }
+
+        // Run the game on page load
+        initGame();
+    </script>
+</body>
+</html>
